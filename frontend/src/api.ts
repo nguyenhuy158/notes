@@ -1,3 +1,4 @@
+import { identifyUser } from "@huyab/analytics";
 import type { Mood, NoteType } from "../../shared/notes";
 import { downloadBlob } from "./lib/download";
 
@@ -158,7 +159,9 @@ export const api = {
     const res = await fetch("/api/me");
     if (res.status === 401) return null;
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    return res.json();
+    const user: { email: string; name: string } = await res.json();
+    void identifyUser({ id: user.email, name: user.name, email: user.email });
+    return user;
   },
 
   // Dùng nội bộ cho Album ảnh (không trigger tải file như exportNotes).
