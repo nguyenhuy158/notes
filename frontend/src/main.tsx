@@ -10,9 +10,11 @@ import { startReminderLoop } from "./reminder";
 import { applyAccentHue, getAccentHue } from "./accentColor";
 import { flushOfflineQueue } from "./offlineQueue";
 import "./styles.css";
+import { initAnalytics } from "@huyab/analytics";
 
 // Chỉ tồn tại ở bản build (devOptions tắt ở vite.config.ts) — no-op an toàn lúc dev.
 registerSW({ immediate: true });
+void initAnalytics();
 
 // Áp accent màu đã chọn TRƯỚC render — tránh nháy màu gốc rồi đổi lại.
 applyAccentHue(getAccentHue());

@@ -1,3 +1,4 @@
+import { resetUser } from "@huyab/analytics";
 import { type ReactNode, useEffect, useState } from "react";
 import { useI18n, type Lang } from "../i18n";
 import { api } from "../api";
@@ -423,7 +424,10 @@ export function SettingsScreen({
             <Button
               variant="danger"
               block
-              onClick={() => window.location.assign(LOGOUT_PATH)}
+              onClick={() => {
+                void resetUser();
+                window.location.assign(LOGOUT_PATH);
+              }}
               leftIcon={<LogOut className="h-4 w-4" aria-hidden="true" />}
             >
               {t.settings_logout}
